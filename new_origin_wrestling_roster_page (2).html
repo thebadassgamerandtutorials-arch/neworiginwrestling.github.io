@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>New Origin Wrestling | Official Website</title>
+<style>
+:root {
+  --bg: #050505;
+  --panel: #0f0f12;
+  --panel-2: #15151b;
+  --line: rgba(255,255,255,0.08);
+  --text: #f4f4f6;
+  --muted: #a5a7b3;
+  --purple: #8a2cff;
+  --gold: #f0c75e;
+}
+
+* { box-sizing: border-box; }
+*::selection {
+  background: rgba(138,44,255,0.28);
+  color: #ffffff;
+}
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: Inter, Arial, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top center, rgba(138,44,255,0.18), transparent 30%),
+    linear-gradient(180deg, #08080b 0%, #040405 100%);
+  min-height: 100vh;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(14px);
+  background: rgba(5,5,5,0.85);
+  border-bottom: 1px solid var(--line);
+}
+
+.topbar-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand-mini {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-mini img {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 10px rgba(138,44,255,0.45));
+}
+
+.brand-mini-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+
+.brand-mini-text strong {
+  font-size: 0.95rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.brand-mini-text span {
+  font-size: 0.7rem;
+  color: var(--muted);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.nav a {
+  padding: 10px 14px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.84rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  transition: 0.25s ease;
+}
+
+.nav a:hover {
+  color: white;
+  border-color: rgba(138,44,255,0.4);
+  background: rgba(138,44,255,0.08);
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+}
+
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero::before {
+  background:
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: linear-gradient(180deg, rgba(0,0,0,0.8), transparent);
+}
+
+.hero::after {
+  background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(5,5,5,1) 90%);
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 54px 24px 42px;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 30px;
+  align-items: center;
+}
+
+.hero-copy { max-width: 740px; }
+
+.kicker {
+  display: inline-block;
+  margin-bottom: 18px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(138,44,255,0.35);
+  background: rgba(138,44,255,0.09);
+  color: #e6d5ff;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+}
+
+.hero-copy h1 {
+  margin: 0;
+  font-size: clamp(2.4rem, 5vw, 5rem);
+  line-height: 0.95;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.hero-copy p {
+  margin: 18px 0 0;
+  max-width: 620px;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.7;
+  min-height: 1.7em;
+}
+
+.hero-actions {
+  margin-top: 28px;
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 150px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-weight: 700;
+  font-size: 0.78rem;
+  transition: 0.25s ease;
+  cursor: pointer;
+  font: inherit;
+}
+
+.btn:focus-visible,
+.nav a:focus-visible,
+.category-tile:focus-visible,
+.stat-link:focus-visible {
+  outline: 2px solid rgba(138,44,255,0.9);
+  outline-offset: 3px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--purple) 0%, #5f18b7 100%);
+  box-shadow: 0 10px 24px rgba(138,44,255,0.26);
+  color: white;
+}
+
+.btn-primary:hover { transform: translateY(-2px); }
+
+.btn-secondary {
+  border-color: rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.03);
+  color: white;
+}
+
+.btn-secondary:hover {
+  border-color: rgba(255,255,255,0.26);
+  background: rgba(255,255,255,0.06);
+}
+
+.hero-logo-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-logo-frame {
+  width: min(100%, 470px);
+  padding: 26px;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 28px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+  box-shadow:
+    0 20px 60px rgba(0,0,0,0.45),
+    inset 0 1px 0 rgba(255,255,255,0.06),
+    0 0 40px rgba(138,44,255,0.16);
+}
+
+.hero-logo-frame img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 0 18px rgba(138,44,255,0.55));
+}
+
+.stats {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 24px;
+  transform: translateY(-18px);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.stat {
+  padding: 22px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgba(20,20,25,0.96), rgba(12,12,15,0.96));
+  border: 1px solid var(--line);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+}
+
+.stat-link {
+  cursor: pointer;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.stat-link:hover {
+  transform: translateY(-4px);
+  border-color: rgba(138,44,255,0.36);
+  box-shadow: 0 16px 32px rgba(0,0,0,0.38), 0 0 18px rgba(138,44,255,0.12);
+}
+
+.stat-label {
+  color: var(--muted);
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+}
+
+.stat-value {
+  margin-top: 10px;
+  font-size: 1.8rem;
+  font-weight: 800;
+}
+
+.main {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 26px 24px 80px;
+}
+
+.category-hub {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.category-tile {
+  position: relative;
+  overflow: hidden;
+  min-height: 260px;
+  border-radius: 26px;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: linear-gradient(180deg, #17171f 0%, #0d0d11 100%);
+  box-shadow: 0 14px 34px rgba(0,0,0,0.34);
+  cursor: pointer;
+  transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.category-tile:hover {
+  transform: translateY(-6px);
+  border-color: rgba(138,44,255,0.36);
+  box-shadow: 0 18px 38px rgba(0,0,0,0.45), 0 0 22px rgba(138,44,255,0.14);
+}
+
+.category-tile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top, rgba(138,44,255,0.25), transparent 55%);
+}
+
+.category-tile-body {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.category-tile-kicker {
+  color: #d6b5ff;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+}
+
+.category-tile h3 {
+  margin: 10px 0 0;
+  font-size: 2rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.category-tile p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.category-page { display: none; }
+
+.show-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.show-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 26px;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: linear-gradient(180deg, #181820 0%, #0d0d11 100%);
+  box-shadow: 0 14px 34px rgba(0,0,0,0.34);
+  transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.show-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(138,44,255,0.28);
+  box-shadow: 0 18px 38px rgba(0,0,0,0.45), 0 0 22px rgba(138,44,255,0.10);
+}
+
+.show-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top right, rgba(138,44,255,0.20), transparent 45%);
+  pointer-events: none;
+}
+
+.show-card-body {
+  position: relative;
+  z-index: 1;
+  padding: 24px;
+}
+
+.show-date {
+  color: #d6b5ff;
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+}
+
+.show-title {
+  margin-top: 10px;
+  font-size: 1.55rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.show-meta {
+  margin-top: 12px;
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 0.95rem;
+}
+
+.show-badge-row {
+  margin-top: 16px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.section { margin-top: 38px; }
+
+.section-header {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.section-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.section-kicker {
+  color: var(--purple);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+}
+
+.section h2 {
+  margin: 0;
+  font-size: clamp(1.55rem, 2.3vw, 2.4rem);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.section-desc {
+  color: var(--muted);
+  max-width: 540px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  min-height: 1.6em;
+}
+
+.roster {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: linear-gradient(180deg, #16161d 0%, #0e0e12 100%);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.34);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(28px);
+  transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease, opacity 0.6s ease;
+}
+
+.card.card-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(138,44,255,0.36);
+  box-shadow: 0 18px 38px rgba(0,0,0,0.45), 0 0 22px rgba(138,44,255,0.14);
+}
+
+.card.dragover {
+  border-color: var(--purple);
+  box-shadow: 0 0 0 2px rgba(138,44,255,0.24) inset;
+}
+
+.card-media {
+  position: relative;
+  height: 350px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at center, rgba(138,44,255,0.28), transparent 54%),
+    linear-gradient(180deg, #1b1b22 0%, #0f0f12 100%);
+}
+
+.card-media.empty::before {
+  content: "Upload Render";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255,255,255,0.22);
+  font-size: 0.82rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  z-index: 0;
+}
+
+.card-media::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 45%;
+  background: linear-gradient(180deg, transparent, rgba(0,0,0,0.76));
+  pointer-events: none;
+}
+
+.card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  filter: grayscale(100%);
+  transition: filter 0.35s ease, transform 0.35s ease, opacity 0.25s ease;
+  position: relative;
+  z-index: 1;
+}
+
+.card img[src=""] {
+  opacity: 0;
+}
+
+.card:hover img {
+  filter: grayscale(0%);
+  transform: scale(1.04);
+}
+
+.upload-hint {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 999px;
+  background: rgba(0,0,0,0.42);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: rgba(255,255,255,0.8);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+
+.card-body { padding: 16px 16px 18px; }
+
+.card-name {
+  font-size: 1.08rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+.card-meta {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 10px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  color: var(--muted);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+.tag.champion {
+  color: #1b1403;
+  background: linear-gradient(135deg, #ffde7b, #d7a938);
+  border-color: rgba(255,255,255,0.08);
+  font-weight: 800;
+}
+
+.profile-shell {
+  display: none;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 36px 24px 90px;
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  gap: 28px;
+}
+
+.profile-card,
+.profile-content {
+  background: linear-gradient(180deg, rgba(22,22,28,0.98), rgba(12,12,15,0.98));
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 26px;
+  overflow: hidden;
+  box-shadow: 0 16px 34px rgba(0,0,0,0.35);
+}
+
+.profile-card-media {
+  height: 520px;
+  background: radial-gradient(circle at center, rgba(138,44,255,0.22), transparent 55%), linear-gradient(180deg, #1b1b22, #0d0d11);
+}
+
+.profile-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.profile-card-body,
+.profile-content-inner { padding: 24px; }
+
+.profile-card h2,
+.profile-content h3 {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.profile-subtitle {
+  margin-top: 10px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.profile-stats {
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.profile-stat {
+  padding: 16px;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.profile-stat-label {
+  color: var(--muted);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+.profile-stat-value {
+  margin-top: 8px;
+  font-weight: 800;
+  font-size: 1rem;
+}
+
+.profile-actions {
+  margin-top: 20px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.footer {
+  margin-top: 34px;
+  border-top: 1px solid var(--line);
+  background: rgba(255,255,255,0.02);
+}
+
+.footer-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.footer a {
+  color: #caa4ff;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.84rem;
+}
+
+.footer small {
+  color: var(--muted);
+  font-size: 0.83rem;
+}
+
+.logo-transition {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at center, rgba(138,44,255,0.16), rgba(5,5,5,0.96) 55%);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.logo-transition.active {
+  visibility: visible;
+  animation: logoTransitionFade 0.85s ease forwards;
+}
+
+.logo-transition::before {
+  content: "";
+  position: absolute;
+  width: 180vmax;
+  height: 180vmax;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(138,44,255,0.24) 0%, rgba(138,44,255,0.08) 28%, transparent 58%);
+  transform: scale(0.15);
+  opacity: 0;
+}
+
+.logo-transition.active::before {
+  animation: logoPulse 0.85s ease forwards;
+}
+
+.logo-transition-logo {
+  position: relative;
+  z-index: 1;
+  width: min(42vw, 340px);
+  max-width: 340px;
+  min-width: 140px;
+  filter: drop-shadow(0 0 28px rgba(138,44,255,0.75));
+  transform: scale(0.55) rotate(-8deg);
+  opacity: 0;
+}
+
+.logo-transition.active .logo-transition-logo {
+  animation: logoSpinBurst 0.85s cubic-bezier(.22,.9,.18,1) forwards;
+}
+
+@keyframes logoTransitionFade {
+  0% { opacity: 0; }
+  12% { opacity: 1; }
+  82% { opacity: 1; }
+  100% { opacity: 0; visibility: hidden; }
+}
+
+@keyframes logoPulse {
+  0% { transform: scale(0.15); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: scale(1); opacity: 0; }
+}
+
+@keyframes logoSpinBurst {
+  0% { transform: scale(0.55) rotate(-8deg); opacity: 0; }
+  20% { opacity: 1; }
+  55% { transform: scale(1.04) rotate(0deg); opacity: 1; }
+  100% { transform: scale(1.5) rotate(6deg); opacity: 0; }
+}
+
+@media (max-width: 1080px) {
+  .hero-inner,
+  .profile-grid { grid-template-columns: 1fr; }
+
+  .stats-grid,
+  .category-hub,
+  .show-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 720px) {
+  .topbar-inner,
+  .hero-inner,
+  .main,
+  .profile-shell,
+  .footer-inner { padding-left: 18px; padding-right: 18px; }
+
+  .nav { display: none; }
+  .stats-grid,
+  .category-hub,
+  .show-grid { grid-template-columns: 1fr; }
+  .card-media { height: 320px; }
+  .profile-card-media { height: 400px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-transition,
+  .logo-transition::before,
+  .logo-transition-logo,
+  .card,
+  .card img {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</style>
+</head>
+<body>
+<div class="logo-transition" id="logoTransition">
+  <img class="logo-transition-logo" id="logoTransitionImage" src="" alt="NOW transition logo">
+</div>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <a class="brand-mini" href="#top" onclick="showRosterHome(); return false;">
+      <img id="siteLogoTop" src="" alt="New Origin Wrestling Logo">
+      <div class="brand-mini-text">
+        <strong>New Origin Wrestling</strong>
+        <span>Official Website</span>
+      </div>
+    </a>
+    <nav class="nav">
+      <a href="#" onclick="showCategoryPage('championsPage'); return false;">Champions</a>
+      <a href="#" onclick="showCategoryPage('facesPage'); return false;">Faces</a>
+      <a href="#" onclick="showCategoryPage('heelsPage'); return false;">Heels</a>
+      <a href="#" onclick="showCategoryPage('tweenersPage'); return false;">Tweeners</a>
+      <a href="https://instagram.com/neworiginwrestling" target="_blank">Instagram</a>
+    </nav>
+  </div>
+</div>
+
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <span class="kicker">New Era. New Standard.</span>
+      <h1>New Origin Wrestling</h1>
+      <p>Built for champions, contenders, and the next generation of New Origin Wrestling.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#" onclick="showCategoryPage('championsPage'); return false;">View Champions</a>
+        <a class="btn btn-secondary" href="https://instagram.com/neworiginwrestling" target="_blank">Follow on Instagram</a>
+      </div>
+    </div>
+
+    <div class="hero-logo-wrap">
+      <div class="hero-logo-frame">
+        <img id="siteLogoHero" src="" alt="New Origin Wrestling Logo">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="stats-grid">
+    <div class="stat"><div class="stat-label">Roster Size</div><div class="stat-value">20</div></div>
+    <div class="stat"><div class="stat-label">Championships</div><div class="stat-value">3</div></div>
+    <div class="stat stat-link" onclick="showDivisionsHub()"><div class="stat-label">Official Divisions</div><div class="stat-value">4</div></div>
+    <div class="stat"><div class="stat-label">Established</div><div class="stat-value">2024</div></div>
+  </div>
+</section>
+
+<main class="main" id="rosterPage">
+  <section class="section">
+    <div class="section-header">
+      <div class="section-title-wrap">
+        <span class="section-kicker">Official Website</span>
+        <h2>Upcoming Shows</h2>
+      </div>
+      <div class="section-desc"></div>
+    </div>
+
+    <div class="show-grid">
+      <div class="show-card">
+        <div class="show-card-body">
+          <div class="show-date">Road To Special • Tokyo</div>
+          <div class="show-title">NOW: Road To: City Heist Tokyo Episode 1</div>
+          <div class="show-meta">The opening episode of the Road To Tokyo series as rivalries begin escalating on the path toward the City Heist international event.</div>
+          <div class="show-badge-row">
+            <span class="tag">Road To</span>
+            <span class="tag">Featured Rivalry</span>
+            <span class="tag champion">Tokyo Build</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="show-card">
+        <div class="show-card-body">
+          <div class="show-date">Road To Special • Tokyo</div>
+          <div class="show-title">NOW: Road To: City Heist Tokyo Episode 2</div>
+          <div class="show-meta">Episode 2 of the Road To Tokyo series where tensions rise and contenders begin positioning themselves for major opportunities.</div>
+          <div class="show-badge-row">
+            <span class="tag">Road To</span>
+            <span class="tag">Contender Build</span>
+            <span class="tag champion">Tokyo Build</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="show-card">
+        <div class="show-card-body">
+          <div class="show-date">Road To Special • Tokyo</div>
+          <div class="show-title">NOW: Road To: City Heist Tokyo Episode 3</div>
+          <div class="show-meta">Episode 3 continues the Road To Tokyo build with rivalries intensifying as the promotion moves closer to the City Heist event.</div>
+          <div class="show-badge-row">
+            <span class="tag">Road To</span>
+            <span class="tag">Special Event</span>
+            <span class="tag champion">Tokyo Build</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-header">
+      <div class="section-title-wrap">
+        <span class="section-kicker">Browse</span>
+        <h2>Roster Pages</h2>
+      </div>
+      <div class="section-desc"></div>
+    </div>
+
+    <div class="category-hub">
+      <div class="category-tile" onclick="showCategoryPage('championsPage')">
+        <div class="category-tile-body">
+          <div>
+            <div class="category-tile-kicker">Featured Division</div>
+            <h3>Champions</h3>
+          </div>
+          <p>See the reigning titleholders of New Origin Wrestling in their own spotlight page.</p>
+        </div>
+      </div>
+
+      <div class="category-tile" onclick="showCategoryPage('facesPage')">
+        <div class="category-tile-body">
+          <div>
+            <div class="category-tile-kicker">Division</div>
+            <h3>Faces</h3>
+          </div>
+          <p>Open the page for the fan favorites, rising heroes, and crowd-backed stars.</p>
+        </div>
+      </div>
+
+      <div class="category-tile" onclick="showCategoryPage('heelsPage')">
+        <div class="category-tile-body">
+          <div>
+            <div class="category-tile-kicker">Division</div>
+            <h3>Heels</h3>
+          </div>
+          <p>Explore the villains, disruptors, and ruthless competitors of the roster.</p>
+        </div>
+      </div>
+
+      <div class="category-tile" onclick="showCategoryPage('tweenersPage')">
+        <div class="category-tile-body">
+          <div>
+            <div class="category-tile-kicker">Division</div>
+            <h3>Tweeners</h3>
+          </div>
+          <p>View the unpredictable stars who blur the line between hero and villain.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<main class="main category-page" id="divisionsPage">
+  <section class="section">
+    <div class="section-header">
+      <div class="section-title-wrap">
+        <span class="section-kicker">Browse</span>
+        <h2>Official Divisions</h2>
+      </div>
+      <div class="section-desc">Select a division to open its dedicated roster page.</div>
+    </div>
+    <div class="profile-actions" style="margin:0 0 18px 0;">
+      <button class="btn btn-primary" onclick="showRosterHome(true)">Back to Official Website</button>
+    </div>
+    <div class="category-hub">
+      <div class="category-tile" onclick="showCategoryPage('championsPage')">
+        <div class="category-tile-body">
+          <div>
+            <div class="category-tile-kicker">Featured Division</div>
+            <h3>Champions</h3>
+          </div>
+          <p>Open the champions page and view every current titleholder in New Origin Wrestling.</p>
+        </div>
+      </div>
+      <div class="category-tile" onclick="showCategoryPage('facesPage')">
+        <div class="category-tile-body">
+          <div>
+            <div class="category-tile-kicker">Division</div>
+            <h3>Faces</h3>
+          </div>
+          <p>Go to the Faces page to see the fan favorites and heroic stars of the roster.</p>
+        </div>
+      </div>
+      <div class="category-tile" onclick="showCategoryPage('heelsPage')">
+        <div class="category-tile-body">
+          <div>
+            <div class="category-tile-kicker">Division</div>
+            <h3>Heels</h3>
+          </div>
+          <p>Open the Heels page to see the villains, disruptors, and ruthless competitors.</p>
+        </div>
+      </div>
+      <div class="category-tile" onclick="showCategoryPage('tweenersPage')">
+        <div class="category-tile-body">
+          <div>
+            <div class="category-tile-kicker">Division</div>
+            <h3>Tweeners</h3>
+          </div>
+          <p>Open the Tweeners page to view the unpredictable competitors between hero and villain.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<main class="main category-page" id="championsPage">
+  <section class="section">
+    <div class="section-header">
+      <div class="section-title-wrap">
+        <span class="section-kicker">Featured</span>
+        <h2>Champions</h2>
+      </div>
+      <div class="section-desc">The titleholders defining the standard of New Origin Wrestling.</div>
+    </div>
+    <div class="profile-actions" style="margin:0 0 18px 0;">
+      <button class="btn btn-primary" onclick="showDivisionsHub(true)">Back to Official Divisions</button>
+    </div>
+    <div class="roster">
+      <div class="card" data-img="img-dan" onclick="showProfile('Dan Green','World Champion','Tweener')">
+        <div class="card-media"><img id="img-dan" src="" alt="Dan Green"><div class="upload-hint">Drop Image or Tap Portrait</div></div>
+        <div class="card-body"><div class="card-name">Dan Green</div><div class="card-meta"><span class="tag champion">World Champion</span><span class="tag">Tweener</span></div></div>
+      </div>
+      <div class="card" data-img="img-jordan" onclick="showProfile('Jordan McKay','Imperial Champion','Tweener')">
+        <div class="card-media"><img id="img-jordan" src="" alt="Jordan McKay"><div class="upload-hint">Drop Image or Tap Portrait</div></div>
+        <div class="card-body"><div class="card-name">Jordan McKay</div><div class="card-meta"><span class="tag champion">Imperial Champion</span><span class="tag">Tweener</span></div></div>
+      </div>
+      <div class="card" data-img="img-luke" onclick="showProfile('Luke Barnett','Television Champion','Face')">
+        <div class="card-media"><img id="img-luke" src="" alt="Luke Barnett"><div class="upload-hint">Drop Image or Tap Portrait</div></div>
+        <div class="card-body"><div class="card-name">Luke Barnett</div><div class="card-meta"><span class="tag champion">Television Champion</span><span class="tag">Face</span></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<main class="main category-page" id="facesPage">
+  <section class="section">
+    <div class="section-header">
+      <div class="section-title-wrap"><span class="section-kicker">Division</span><h2>Faces</h2></div>
+      <div class="section-desc">The fan favorites bringing pride, heart, and momentum to the promotion.</div>
+    </div>
+    <div class="profile-actions" style="margin:0 0 18px 0;">
+      <button class="btn btn-primary" onclick="showDivisionsHub(true)">Back to Official Divisions</button>
+    </div>
+    <div class="roster">
+      <div class="card" data-img="img-ben" onclick="showProfile('Ben Doveah','Competitor','Face')"><div class="card-media"><img id="img-ben" alt="Ben Doveah"><div class="upload-hint">Drop Image or Tap Portrait</div></div><div class="card-body"><div class="card-name">Ben Doveah</div><div class="card-meta"><span class="tag">Face</span></div></div></div>
+      <div class="card" data-img="img-caleb" onclick="showProfile('Caleb Jordan','Competitor','Face')"><div class="card-media"><img id="img-caleb" alt="Caleb Jordan"><div class="upload-hint">Drop Image or Tap Portrait</div></div><div class="card-body"><div class="card-name">Caleb Jordan</div><div class="card-meta"><span class="tag">Face</span></div></div></div>
+      <div class="card" data-img="img-cam" onclick="showProfile('Cam Whitt','Competitor','Face')"><div class="card-media"><img id="img-cam" alt="Cam Whitt"><div class="upload-hint">Drop Image or Tap Portrait</div></div><div class="card-body"><div class="card-name">Cam Whitt</div><div class="card-meta"><span class="tag">Face</span></div></div></div>
+      <div class="card" data-img="img-colson" onclick="showProfile('Colson Wells','Competitor','Face')"><div class="card-media"><img id="img-colson" alt="Colson Wells"><div class="upload-hint">Drop Image or Tap Portrait</div></div><div class="card-body"><div class="card-name">Colson Wells</div><div class="card-meta"><span class="tag">Face</span></div></div></div>
+      <div class="card" data-img="img-jaelyn" onclick="showProfile('Jaelyn Garcia','Competitor','Face')"><div class="card-media"><img id="img-jaelyn" alt="Jaelyn Garcia"><div class="upload-hint">Drop Image or Tap Portrait</div></div><div class="card-body"><div class="card-name">Jaelyn Garcia</div><div class="card-meta"><span class="tag">Face</span></div></div></div>
+      <div class="card" data-img="img-kendrick" onclick="showProfile('Kendrick Montana','Competitor','Face')"><div class="card-media"><img id="img-kendrick" alt="Kendrick Montana"><div class="upload-hint">Drop Image or Tap Portrait</div></div><div class="card-body"><div class="card-name">Kendrick Montana</div><div class="card-meta"><span class="tag">Face</span></div></div></div>
+      <div class="card" data-img="img-marty" onclick="showProfile('Marty Morton','Competitor','Face')"><div class="card-media"><img id="img-marty" alt="Marty Morton"><div class="upload-hint">Drop Image or Tap Portrait</div></div><div class="card-body"><div class="card-name">Marty Morton</div><div class="card-meta"><span class="tag">Face</span></div></div></div>
+      <div class="card" data-img="img-raiden" onclick="showProfile('Raiden','Competitor','Face')"><div class="card-media"><img id="img-raiden" alt="Raiden"><div class="upload-hint">Drop Image or Tap Portrait</div></div><div class="card-body"><div class="card-name">Raiden</div><div class="card-meta"><span class="tag">Face</span></div></div></div>
+      <div class="card" data-img="img-trevor" onclick="showProfile('Trevor Wolf','Competitor','Face')"><div class="card-media"><img id="img-trevor" alt="Trevor Wolf"><div class="upload-hint">Drop Image or Tap Portrait</div></div><div class="card-body"><div class="card-name">Trevor Wolf</div><div class="card-meta"><span class="tag">Face</span></div></div></div>
+    </div>
+  </section>
+</main>
+
+<main class="main category-page" id="heelsPage">
+  <section class="section">
+    <div class="section-header">
+      <div class="section-title-wrap"><span class="section-kicker">Division</span><h2>Heels</h2></div>
+      <div class="section-desc">The rule-breakers, disruptors, and villains built to control the spotlight.</div>
+    </div>
+    <div class="profile-actions" style="margin:0 0 18px 0;">
+      <button class="btn btn-primary" onclick="showDivisionsHub(true)">Back to Official Divisions</button>
+    </div>
+    <div class="roster">
+      <div class="card" data-img="img-gnasher" onclick="showProfile('Gnasher','Competitor','Heel')"><div class="card-media"><img id="img-gnasher" alt="Gnasher"><div class="upload-hint">Drop Image or Tap Portrait</div></div><div class="card-body"><div class="card-name">Gnasher</div><div class="card-meta"><span class="tag">Heel</span></div></div></div>
+      <div class="card" data-img="img-jbanks" onclick="showProfile('J Banks','Competitor','Heel')"><div class="card-media"><img id="img-jbanks" alt="J Banks"><div class="upload-hint">Drop Image or Tap Portrait</div></div><div class="card-body"><div class="card-name">J Banks</div><div class="card-meta"><span class="tag">Heel</span></div></div></div>
+      <div class="card" data-img="img-justin" onclick="showProfile('Justin Massacre','Competitor','Heel')"><div class="card-media"><img id="img-justin" alt="Justin Massacre"><div class="upload-hint">Drop Image or Tap Portrait</div></div><div class="card-body"><div class="card-name">Justin Massacre</div><div class="card-meta"><span class="tag">Heel</span></div></div></div>
+      <div class="card" data-img="img-nathan" onclick="showProfile('Nathan Daves','Competitor','Heel')"><div class="card-media"><img id="img-nathan" alt="Nathan Daves"><div class="upload-hint">Drop Image or Tap Portrait</div></div><div class="card-body"><div class="card-name">Nathan Daves</div><div class="card-meta"><span class="tag">Heel</span></div></div></div>
+      <div class="card" data-img="img-zacky" onclick="showProfile('Zacky Campbell','Competitor','Heel')"><div class="card-media"><img id="img-zacky" alt="Zacky Campbell"><div class="upload-hint">Drop Image or Tap Portrait</div></div><div class="card-body"><div class="card-name">Zacky Campbell</div><div class="card-meta"><span class="tag">Heel</span></div></div></div>
+    </div>
+  </section>
+</main>
+
+<main class="main category-page" id="tweenersPage">
+  <section class="section">
+    <div class="section-header">
+      <div class="section-title-wrap"><span class="section-kicker">Division</span><h2>Tweeners</h2></div>
+      <div class="section-desc">The unpredictable force in the roster, capable of shifting any rivalry on any night.</div>
+    </div>
+    <div class="profile-actions" style="margin:0 0 18px 0;">
+      <button class="btn btn-primary" onclick="showDivisionsHub(true)">Back to Official Divisions</button>
+    </div>
+    <div class="roster">
+      <div class="card" data-img="img-aiden" onclick="showProfile('Aiden Evans','Competitor','Tweener')"><div class="card-media"><img id="img-aiden" alt="Aiden Evans"><div class="upload-hint">Drop Image or Tap Portrait</div></div><div class="card-body"><div class="card-name">Aiden Evans</div><div class="card-meta"><span class="tag">Tweener</span></div></div></div>
+      <div class="card" data-img="img-brayden" onclick="showProfile('Brayden King','Competitor','Tweener')"><div class="card-media"><img id="img-brayden" alt="Brayden King"><div class="upload-hint">Drop Image or Tap Portrait</div></div><div class="card-body"><div class="card-name">Brayden King</div><div class="card-meta"><span class="tag">Tweener</span></div></div></div>
+      <div class="card" data-img="img-william" onclick="showProfile('William Kennedy','Competitor','Tweener')"><div class="card-media"><img id="img-william" alt="William Kennedy"><div class="upload-hint">Drop Image or Tap Portrait</div></div><div class="card-body"><div class="card-name">William Kennedy</div><div class="card-meta"><span class="tag">Tweener</span></div></div></div>
+    </div>
+  </section>
+</main>
+
+<section class="profile-shell" id="profilePage">
+  <div class="profile-grid">
+    <div class="profile-card">
+      <div class="profile-card-media">
+        <img id="profileImage" src="" alt="Profile image">
+      </div>
+      <div class="profile-card-body">
+        <h2 id="name">Competitor</h2>
+        <div class="profile-subtitle" id="alignmentLine">Roster Profile</div>
+        <div class="profile-stats">
+          <div class="profile-stat"><div class="profile-stat-label">Division</div><div class="profile-stat-value" id="profileAlignment">Roster</div></div>
+          <div class="profile-stat"><div class="profile-stat-label">Status</div><div class="profile-stat-value" id="profileTitle">Active Competitor</div></div>
+          <div class="profile-stat"><div class="profile-stat-label">Promotion</div><div class="profile-stat-value">New Origin Wrestling</div></div>
+          <div class="profile-stat"><div class="profile-stat-label">Era</div><div class="profile-stat-value">2024 – Present</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="profile-content">
+      <div class="profile-content-inner">
+        <h3>Official Profile</h3>
+        <p class="profile-subtitle" id="info">New Origin Wrestling competitor profile.</p>
+        <div class="profile-actions">
+          <button class="btn btn-primary" onclick="goBack()">Back to Roster</button>
+          <a class="btn btn-secondary" href="https://instagram.com/neworiginwrestling" target="_blank">Promotion Instagram</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <a href="https://instagram.com/neworiginwrestling" target="_blank">Instagram: @NewOriginWrestling</a>
+    <small>© 2024 New Origin Wrestling. All Rights Reserved.</small>
+  </div>
+</footer>
+
+<script>
+const wrestlerImageMap = {
+  'Dan Green': 'img-dan',
+  'Jordan McKay': 'img-jordan',
+  'Luke Barnett': 'img-luke',
+  'Ben Doveah': 'img-ben',
+  'Caleb Jordan': 'img-caleb',
+  'Cam Whitt': 'img-cam',
+  'Colson Wells': 'img-colson',
+  'Jaelyn Garcia': 'img-jaelyn',
+  'Kendrick Montana': 'img-kendrick',
+  'Marty Morton': 'img-marty',
+  'Raiden': 'img-raiden',
+  'Trevor Wolf': 'img-trevor',
+  'Gnasher': 'img-gnasher',
+  'J Banks': 'img-jbanks',
+  'Justin Massacre': 'img-justin',
+  'Nathan Daves': 'img-nathan',
+  'Zacky Campbell': 'img-zacky',
+  'Aiden Evans': 'img-aiden',
+  'Brayden King': 'img-brayden',
+  'William Kennedy': 'img-william'
+};
+
+let previousPageId = 'rosterPage';
+let transitionTimeout;
+
+function playLogoTransition() {
+  const overlay = document.getElementById('logoTransition');
+  const overlayLogo = document.getElementById('logoTransitionImage');
+  const topLogo = document.getElementById('siteLogoTop');
+  const heroLogo = document.getElementById('siteLogoHero');
+  if (!overlay || !overlayLogo) return;
+
+  overlayLogo.src = (topLogo && topLogo.src) || (heroLogo && heroLogo.src) || '';
+  overlay.classList.remove('active');
+  void overlay.offsetWidth;
+  overlay.classList.add('active');
+
+  clearTimeout(transitionTimeout);
+  transitionTimeout = setTimeout(() => {
+    overlay.classList.remove('active');
+  }, 900);
+}
+
+function transitionThen(action) {
+  playLogoTransition();
+  setTimeout(action, 220);
+}
+
+function hideAllPages() {
+  document.getElementById('rosterPage').style.display = 'none';
+  document.getElementById('divisionsPage').style.display = 'none';
+  document.querySelectorAll('.category-page').forEach((page) => {
+    if (page.id !== 'divisionsPage') page.style.display = 'none';
+  });
+  document.getElementById('profilePage').style.display = 'none';
+}
+
+function showRosterHome(useTransition = false) {
+  const run = () => {
+    hideAllPages();
+    previousPageId = 'rosterPage';
+    document.getElementById('rosterPage').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+  if (useTransition) transitionThen(run);
+  else run();
+}
+
+function showDivisionsHub(useTransition = true) {
+  const run = () => {
+    hideAllPages();
+    previousPageId = 'divisionsPage';
+    document.getElementById('divisionsPage').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+  if (useTransition) transitionThen(run);
+  else run();
+}
+
+function showCategoryPage(pageId, useTransition = true) {
+  const run = () => {
+    hideAllPages();
+    previousPageId = pageId;
+    const page = document.getElementById(pageId);
+    if (page) page.style.display = 'block';
+    animateRosterCards();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+  if (useTransition) transitionThen(run);
+  else run();
+}
+
+function showProfile(name, title = 'Competitor', alignment = 'Roster') {
+  hideAllPages();
+  document.getElementById('profilePage').style.display = 'block';
+
+  document.getElementById('name').innerText = name;
+  document.getElementById('profileTitle').innerText = title;
+  document.getElementById('profileAlignment').innerText = alignment;
+  document.getElementById('alignmentLine').innerText = `${alignment} • ${title}`;
+  document.getElementById('info').innerText = `${name} is officially recognized as a ${alignment.toLowerCase()} competitor in New Origin Wrestling. Current designation: ${title}.`;
+
+  const sourceId = wrestlerImageMap[name];
+  const sourceImg = sourceId ? document.getElementById(sourceId) : null;
+  const profileImage = document.getElementById('profileImage');
+  profileImage.src = sourceImg && sourceImg.src ? sourceImg.src : '';
+  profileImage.alt = name;
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function goBack() {
+  if (previousPageId === 'divisionsPage') {
+    showDivisionsHub(true);
+    return;
+  }
+  if (previousPageId && document.getElementById(previousPageId)) {
+    showCategoryPage(previousPageId, true);
+    return;
+  }
+  showRosterHome(true);
+}
+
+async function uploadToImgBB(file) {
+  const formData = new FormData();
+  formData.append('image', file);
+
+  const response = await fetch('https://api.imgbb.com/1/upload?key=bbf6ccba97a29949928e2c8c83e39d4b', {
+    method: 'POST',
+    body: formData
+  });
+
+  const data = await response.json();
+  if (!response.ok || !data || !data.data || !data.data.url) {
+    throw new Error('Upload failed');
+  }
+
+  return data.data.url;
+}
+
+async function handleFile(file, imgId) {
+  if (!file) return false;
+  try {
+    const url = await uploadToImgBB(file);
+    const img = document.getElementById(imgId);
+    if (img) {
+      img.src = url;
+      localStorage.setItem(imgId, url);
+      return true;
+    }
+  } catch (e) {
+    alert('Upload failed. Please try again.');
+  }
+  return false;
+}
+
+function setupCardUploads() {
+  const cards = document.querySelectorAll('.card');
+
+  cards.forEach((card, index) => {
+    const imgId = card.getAttribute('data-img');
+    const img = document.getElementById(imgId);
+    const media = card.querySelector('.card-media');
+    if (!img || !media) return;
+
+    const syncMediaState = () => {
+      if (img.src) media.classList.remove('empty');
+      else media.classList.add('empty');
+    };
+
+    card.style.transitionDelay = `${index * 70}ms`;
+
+    const saved = localStorage.getItem(imgId);
+    if (saved) img.src = saved;
+    syncMediaState();
+
+    card.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      card.classList.add('dragover');
+    });
+
+    card.addEventListener('dragleave', () => {
+      card.classList.remove('dragover');
+    });
+
+    card.addEventListener('drop', (e) => {
+      e.preventDefault();
+      card.classList.remove('dragover');
+      const file = e.dataTransfer.files && e.dataTransfer.files[0];
+      handleFile(file, imgId).then(syncMediaState);
+    });
+
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = 'image/*';
+    input.style.display = 'none';
+
+    input.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      handleFile(file, imgId).then(syncMediaState);
+      input.value = '';
+    });
+
+    card.appendChild(input);
+
+    img.addEventListener('click', (e) => {
+      e.stopPropagation();
+      input.click();
+    });
+  });
+}
+
+function animateRosterCards() {
+  const cards = document.querySelectorAll('.card');
+  cards.forEach((card) => {
+    card.classList.remove('card-visible');
+  });
+
+  requestAnimationFrame(() => {
+    cards.forEach((card) => {
+      card.classList.add('card-visible');
+    });
+  });
+}
+
+function initializeLogo() {
+  const topLogo = document.getElementById('siteLogoTop');
+  const heroLogo = document.getElementById('siteLogoHero');
+  if (!topLogo || !heroLogo) return;
+
+  const savedLogo = localStorage.getItem('siteLogo');
+  if (savedLogo) {
+    topLogo.src = savedLogo;
+    heroLogo.src = savedLogo;
+  }
+}
+
+function runTests() {
+  console.assert(document.getElementById('siteLogoTop'), 'Missing top logo element');
+  console.assert(document.getElementById('siteLogoHero'), 'Missing hero logo element');
+  console.assert(document.querySelectorAll('#siteLogoTop').length === 1, 'Top logo ID should be unique');
+  console.assert(document.querySelectorAll('#siteLogoHero').length === 1, 'Hero logo ID should be unique');
+  console.assert(typeof showProfile === 'function', 'showProfile should exist');
+  console.assert(typeof goBack === 'function', 'goBack should exist');
+  console.assert(typeof showCategoryPage === 'function', 'showCategoryPage should exist');
+  console.assert(typeof showDivisionsHub === 'function', 'showDivisionsHub should exist');
+  console.assert(typeof playLogoTransition === 'function', 'playLogoTransition should exist');
+  console.assert(document.getElementById('logoTransition'), 'Missing logo transition overlay');
+  console.assert(document.getElementById('divisionsPage'), 'Missing divisions page');
+  console.assert(document.getElementById('championsPage'), 'Missing champions page');
+  console.assert(document.getElementById('facesPage'), 'Missing faces page');
+  console.assert(document.getElementById('heelsPage'), 'Missing heels page');
+  console.assert(document.getElementById('tweenersPage'), 'Missing tweeners page');
+  console.assert(document.querySelectorAll('.show-card').length === 3, 'Expected three show cards on the promotion hub');
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  setupCardUploads();
+  initializeLogo();
+  animateRosterCards();
+  runTests();
+});
+</script>
+
+</body>
+</html>
